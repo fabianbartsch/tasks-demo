@@ -58,7 +58,7 @@ class CreateTaskTool extends Tool
             'name' => $schema->string()->required()->description('The name/title of the task'),
             'description' => $schema->string()->description('Optional description of the task'),
             'due_date' => $schema->string()->format('date')->description('Optional due date in YYYY-MM-DD format'),
-            'priority' => $schema->enum(['low', 'medium', 'high'])->description('Task priority level'),
+            'priority' => $schema->string()->enum(['low', 'medium', 'high'])->description('Task priority level'),
         ];
     }
 }

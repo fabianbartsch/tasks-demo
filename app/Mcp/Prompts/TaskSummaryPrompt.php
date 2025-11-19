@@ -29,7 +29,7 @@ class TaskSummaryPrompt extends Prompt
             return Response::text('Authentication required', 401);
         }
 
-        $filter = $request->input('filter', 'all');
+        $filter = $request->get('filter', 'all');
         
         $query = Task::where('user_id', $user->id);
         
@@ -98,9 +98,11 @@ MARKDOWN;
     public function arguments(): array
     {
         return [
-            Argument::make('filter')
-                ->description('Filter tasks: all, active, or completed')
-                ->required(false),
+            new Argument(
+                name: 'filter',
+                description: 'Filter tasks: all, active, or completed',
+                required: false
+            ),
         ];
     }
 }

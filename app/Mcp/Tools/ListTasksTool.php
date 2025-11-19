@@ -77,9 +77,9 @@ class ListTasksTool extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'filter' => $schema->enum(['all', 'active', 'completed'])->description('Filter tasks by status'),
-            'priority' => $schema->enum(['low', 'medium', 'high'])->description('Filter by priority level'),
-            'limit' => $schema->integer()->minimum(1)->maximum(100)->description('Maximum number of tasks to return'),
+            'filter' => $schema->string()->enum(['all', 'active', 'completed'])->description('Filter tasks by status'),
+            'priority' => $schema->string()->enum(['low', 'medium', 'high'])->description('Filter by priority level'),
+            'limit' => $schema->integer()->min(1)->max(100)->description('Maximum number of tasks to return'),
         ];
     }
 }

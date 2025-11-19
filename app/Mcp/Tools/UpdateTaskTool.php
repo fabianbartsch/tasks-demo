@@ -76,7 +76,7 @@ class UpdateTaskTool extends Tool
             'name' => $schema->string()->description('New name/title for the task'),
             'description' => $schema->string()->description('New description for the task'),
             'due_date' => $schema->string()->format('date')->description('New due date in YYYY-MM-DD format'),
-            'priority' => $schema->enum(['low', 'medium', 'high'])->description('New priority level'),
+            'priority' => $schema->string()->enum(['low', 'medium', 'high'])->description('New priority level'),
         ];
     }
 }

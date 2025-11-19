@@ -28,8 +28,8 @@ class TasksResource extends Resource
             return Response::text('Authentication required', 401);
         }
 
-        $filter = $request->input('filter', 'all');
-        $priority = $request->input('priority');
+        $filter = $request->get('filter', 'all');
+        $priority = $request->get('priority');
 
         $query = Task::where('user_id', $user->id)
             ->orderBy('created_at', 'desc');

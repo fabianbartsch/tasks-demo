@@ -6,7 +6,7 @@ This Laravel application includes a Model Context Protocol (MCP) server that pro
 
 The MCP server is registered at `/mcp/tasks` and provides:
 
-- **5 Tools**: Create, List, Update, Delete, and Complete tasks
+- **5 Tools**: Create, List, Update, Delete, and Set Task Completion
 - **2 Prompts**: Task summary and task planning guides
 - **2 Resources**: Task data and user statistics
 
@@ -55,12 +55,12 @@ Permanently deletes a task (marked as destructive).
 **Input Schema:**
 - `task_id` (required): The ID of the task to delete
 
-### 5. CompleteTaskTool
-Marks a task as complete or incomplete.
+### 5. SetTaskCompletionTool
+Sets a task's completion status. By default marks the task as complete.
 
 **Input Schema:**
 - `task_id` (required): The ID of the task
-- `completed` (required): Boolean - true to complete, false to mark as active
+- `completed` (optional): Boolean - true to mark as complete, false to mark as active/incomplete (defaults to true)
 
 ## Prompts
 

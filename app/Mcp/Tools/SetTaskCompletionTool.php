@@ -9,13 +9,13 @@ use Laravel\Mcp\Request;
 use Laravel\Mcp\Response;
 use Laravel\Mcp\Server\Tool;
 
-class CompleteTaskTool extends Tool
+class SetTaskCompletionTool extends Tool
 {
     /**
      * The tool's description.
      */
     protected string $description = <<<'MARKDOWN'
-        Mark a task as complete or incomplete. If completed is true, sets completed_at to now. If false, clears completed_at.
+        Set a task's completion status. By default marks the task as complete. Set completed to false to mark it as active/incomplete.
     MARKDOWN;
 
     /**
@@ -31,8 +31,10 @@ class CompleteTaskTool extends Tool
 
         $validated = $request->validate([
             'task_id' => 'required|integer|exists:tasks,id',
-            'completed' => 'required|boolean',
+            'completed' => 'nullable|boolean',
         ]);
+
+        $completed = $validated['completed'] ?? true;
 
         $task = Task::where('id', $validated['task_id'])
             ->where('user_id', $user->id)
@@ -43,10 +45,10 @@ class CompleteTaskTool extends Tool
         }
 
         $task->update([
-            'completed_at' => $validated['completed'] ? now() : null,
+            'completed_at' => $completed ? now() : null,
         ]);
 
-        $status = $validated['completed'] ? 'completed' : 'marked as active';
+        $status = $completed ? 'completed' : 'marked as active';
         return Response::text("Task '{$task->name}' (ID: {$task->id}) {$status} successfully.");
     }
 
@@ -58,8 +60,8 @@ class CompleteTaskTool extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'task_id' => $schema->integer()->required()->description('The ID of the task to update'),
-            'completed' => $schema->boolean()->required()->description('True to mark as complete, false to mark as active'),
+            'task_id' => $schema->integer()->required()->description('The ID of the task'),
+            'completed' => $schema->boolean()->description('Set to true to mark as complete, false to mark as active/incomplete. Defaults to true'),
         ];
     }
 }

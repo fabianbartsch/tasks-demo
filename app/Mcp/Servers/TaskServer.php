@@ -6,7 +6,7 @@ use App\Mcp\Prompts\TaskPlanningPrompt;
 use App\Mcp\Prompts\TaskSummaryPrompt;
 use App\Mcp\Resources\TasksResource;
 use App\Mcp\Resources\UserTasksResource;
-use App\Mcp\Tools\CompleteTaskTool;
+use App\Mcp\Tools\SetTaskCompletionTool;
 use App\Mcp\Tools\CreateTaskTool;
 use App\Mcp\Tools\DeleteTaskTool;
 use App\Mcp\Tools\ListTasksTool;
@@ -36,7 +36,7 @@ class TaskServer extends Server
         - List tasks with filtering options (all, active, completed)
         - Update existing tasks
         - Delete tasks
-        - Mark tasks as complete or incomplete
+        - Set task completion status (complete or incomplete)
         
         Tasks have the following properties:
         - name (required): The task title
@@ -58,7 +58,7 @@ class TaskServer extends Server
         ListTasksTool::class,
         UpdateTaskTool::class,
         DeleteTaskTool::class,
-        CompleteTaskTool::class,
+        SetTaskCompletionTool::class,
     ];
 
     /**
