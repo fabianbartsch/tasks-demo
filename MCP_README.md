@@ -109,7 +109,28 @@ php artisan mcp:start tasks
 
 ### Authentication
 
-All tools, prompts, and resources require authentication. The server uses Laravel's authentication system, so users must be logged in to access their tasks.
+All tools, prompts, and resources require authentication via Bearer token.
+
+**Getting Your API Token:**
+1. Log in to the web application
+2. Go to your Profile page
+3. Scroll to the "API Token" section
+4. Click "Generate Token"
+5. Copy the token immediately (you won't be able to see it again)
+
+**Using Your Token:**
+Include the token in the `Authorization` header when making requests to the MCP server:
+
+```
+Authorization: Bearer YOUR_API_TOKEN_HERE
+```
+
+**Security Notes:**
+- Tokens are hashed and stored securely in the database
+- Each user can have only one active token at a time
+- Generating a new token automatically revokes the old one
+- Keep your token secure and never share it publicly
+- If your token is compromised, revoke it immediately and generate a new one
 
 ## Example Usage
 

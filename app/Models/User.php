@@ -21,6 +21,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'api_token',
     ];
 
     /**
@@ -31,6 +32,7 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
+        'api_token',
     ];
 
     /**
@@ -52,5 +54,29 @@ class User extends Authenticatable
     public function tasks()
     {
         return $this->hasMany(Task::class);
+    }
+
+    /**
+     * Generate a new API token for the user.
+     */
+    public function generateApiToken(): string
+    {
+        $token = bin2hex(random_bytes(40)); // 80 character token
+        
+        $this->update([
+            'api_token' => hash('sha256', $token),
+        ]);
+
+        return $token;
+    }
+
+    /**
+     * Revoke the user's API token.
+     */
+    public function revokeApiToken(): void
+    {
+        $this->update([
+            'api_token' => null,
+        ]);
     }
 }
